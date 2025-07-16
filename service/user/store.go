@@ -69,8 +69,10 @@ func scanRowIntoUser(rows *sql.Rows) (*types.User, error) {
 	user := new(types.User)
 	err := rows.Scan(&user.ID, &user.FirstName, &user.LastName, &user.Email, &user.Password, &user.CreatedAt)
 	if err != nil {
+		fmt.Print(err)
 		return nil, err
 	}
 
+	fmt.Print(user)
 	return user, nil
 }

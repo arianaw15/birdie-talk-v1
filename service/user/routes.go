@@ -25,7 +25,7 @@ func (h *Handler) RegisterRoutes(router *mux.Router) {
 }
 
 func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
-
+	utils.EnableCors(&w)
 	var payload types.LoginUserPayload
 	if err := utils.ParseJSON(r, &payload); err != nil {
 		utils.WriteError(w, http.StatusBadRequest, err)
@@ -38,15 +38,16 @@ func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	fmt.Print(payload.Email)
 	// find user by email
 	user, err := h.store.GetUserByEmail(payload.Email)
 	if err != nil {
-		utils.WriteError(w, http.StatusBadRequest, fmt.Errorf("invalid email or password"))
+		utils.WriteError(w, http.StatusBadRequest, fmt.Errorf("invalid email"))
 		return
 	}
 	// check password
 	if !auth.CheckPasswordHash(payload.Password, user.Password) {
-		utils.WriteError(w, http.StatusBadRequest, fmt.Errorf("invalid email or password"))
+		utils.WriteError(w, http.StatusBadRequest, fmt.Errorf("invalid password"))
 		return
 	}
 
@@ -60,6 +61,7 @@ func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) Register(w http.ResponseWriter, r *http.Request) {
+	utils.EnableCors(&w)
 	// get json payload
 	var payload types.RegisterUserPayload
 	if err := utils.ParseJSON(r, &payload); err != nil {

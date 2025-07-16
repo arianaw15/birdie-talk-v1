@@ -11,7 +11,7 @@ import (
 )
 
 func main() {
-	dsn := config.Envs.DBUser + ":" + config.Envs.DBPassword + "@tcp(127.0.0.1:3306)/birdie_talk?charset=utf8"
+	dsn := config.Envs.DBUser + ":" + config.Envs.DBPassword + "@tcp(127.0.0.1:3306)/birdie_talk?charset=utf8&parseTime=true"
 
 	db, err := sql.Open("mysql", dsn)
 	if err != nil {

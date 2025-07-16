@@ -7,6 +7,7 @@ import (
 
 	"github.com/arianaw15/birdie-talk/service/birds"
 	"github.com/arianaw15/birdie-talk/service/user"
+	"github.com/gorilla/handlers"
 	"github.com/gorilla/mux"
 )
 
@@ -34,5 +35,5 @@ func (s *APIServer) Run() error {
 	birdHandler.RegisterRoutes(subrouter)
 
 	log.Println("Running API server on", s.addr)
-	return http.ListenAndServe(s.addr, router)
+	return http.ListenAndServe(s.addr, handlers.CORS(handlers.AllowedHeaders([]string{"X-Requested-With", "Content-Type", "Authorization"}), handlers.AllowedMethods([]string{"GET", "POST", "PUT", "HEAD", "OPTIONS"}), handlers.AllowedOrigins([]string{"*"}))(router))
 }

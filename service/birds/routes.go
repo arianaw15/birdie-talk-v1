@@ -25,6 +25,7 @@ func (h *Handler) RegisterRoutes(router *mux.Router) {
 }
 
 func (h *Handler) CreateBird(w http.ResponseWriter, r *http.Request) {
+	utils.EnableCors(&w)
 	var payload types.CreateBirdPayload
 	if err := utils.ParseJSON(r, &payload); err != nil {
 		utils.WriteError(w, http.StatusBadRequest, fmt.Errorf("failed to parse request body: %v", err))
@@ -58,6 +59,7 @@ func (h *Handler) CreateBird(w http.ResponseWriter, r *http.Request) {
 
 // CreateInitialBirdList creates a list of birds from the provided payload. Data can be found in data/initial-data.json file
 func (h *Handler) CreateInitialBirdList(w http.ResponseWriter, r *http.Request) {
+	utils.EnableCors(&w)
 	var payload = []types.CreateBirdPayload{}
 	if err := utils.ParseJSON(r, &payload); err != nil {
 		utils.WriteError(w, http.StatusBadRequest, fmt.Errorf("failed to parse request body: %v", err))
@@ -94,6 +96,7 @@ func (h *Handler) CreateInitialBirdList(w http.ResponseWriter, r *http.Request) 
 }
 
 func (h *Handler) GetBirdById(w http.ResponseWriter, r *http.Request) {
+	utils.EnableCors(&w)
 	var id int
 
 	bird, err := h.store.GetBirdById(id)
